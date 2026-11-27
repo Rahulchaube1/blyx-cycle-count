@@ -2,7 +2,7 @@
   "name": "blyx-cycle-count",
   "displayName": "Cycle Count for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Freeze a bin for a blind stock count and require reconciliation for discrepancies.",
   "license": "MIT",
   "engines": {

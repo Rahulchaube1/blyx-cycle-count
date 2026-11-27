@@ -1,10 +1,12 @@
 # Cycle Count
 
-![Package logo](https://github.com/Rahulchaube1/blyx-cycle-count/raw/v0.1.1/editor/icon.png)
+![Cedar waxwing](https://github.com/Rahulchaube1/blyx-cycle-count/raw/v0.1.2/editor/icon.png)
 
 Freeze a bin for a blind stock count and require reconciliation for discrepancies.
 
-Logistics, utilities and production · framework · 0.1.1
+Logistics, utilities and production · framework · 0.1.2
+
+Framework bird: Cedar waxwing.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo cycle_count@0.1.1
+nest demo cycle_count@0.1.2
 blyxc native-run cycle_count-demo/main.blyx
 ```
 
-Install with `nest add cycle_count@0.1.1` and import `vendor::cycle_count::cycle_count`.
+Install with `nest add cycle_count@0.1.2` and import `vendor::cycle_count::cycle_count`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 
