@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = cycle_count_verify_install();
+    if failed != 0 {
+        stderr_line("cycle_count: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(cycle_count_check_name(failed));
+        process_exit(1);
+    }
+    println!("cycle_count: installation checks passed");
+}
