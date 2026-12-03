@@ -1,0 +1,23 @@
+use std::cli;
+use cycle_count;
+use batch;
+
+fn main() {
+    let first = cycle_count_replay_chunk(cycle_count_start(), args_push(args_push(args_new(), "freeze"), "unrecognized"), [14.0, 0]);
+    let checkpoint = cycle_count_resume(first);
+    let tail = cycle_count_replay_chunk(checkpoint, args_push(args_push(args_new(), "count"), "recount"), [12.0, 14.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || cycle_count_command(checkpoint) != "store_book_qty" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 2.0 { process_exit(2); }
+    let expected = cycle_count_replay(args_push(args_push(args_push(args_new(), "freeze"), "count"), "recount"), [14.0, 12.0, 14.0]);
+    let recovered = cycle_count_resume(tail);
+    if len(recovered) != 3 || cycle_count_command(recovered) != "unfreeze_bin" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = cycle_count_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || cycle_count_command(cycle_count_resume(empty)) != "store_book_qty" { process_exit(5); }
+    if at(cycle_count_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(cycle_count_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(cycle_count_resume([0, 0, -1, 0, 0])) != 0 || len(cycle_count_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = cycle_count_replay_chunk(cycle_count_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
